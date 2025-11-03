@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pracelz - Online Shopping Platform</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .cart-badge {
+            animation: bounce 0.3s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white !important;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link:hover {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .category-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .category-filter.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+        
+        .pagination-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .pagination-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .category-hero {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .checkout-step {
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-step.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+        }
+        
+        .header-texture {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        /* Live Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(79, 70, 229, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(79, 70, 229, 0.6); }
+        }
+        
+        @keyframes slide-in {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fade-in-up {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .slide-in {
+            animation: slide-in 0.8s ease-out;
+        }
+        
+        .fade-in-up {
+            animation: fade-in-up 0.6s ease-out;
+        }
+        
+        .rotate-slow {
+            animation: rotate-slow 20s linear infinite;
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #667eea, #764ba2);
+            background-size: 400% 400%;
+            animation: gradient-shift 4s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50 font-sans"><!-- Header -->
+  <header class="header-texture sticky top-0 z-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16"><!-- Logo -->
+     <div class="flex items-center space-x-4">
+      <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl shadow-lg transform hover:scale-105 transition-transform">
+       <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM10 6a2 2 0 0 1 4 0v1h-4V6zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10z" />
+       </svg>
+      </div>
+      <div class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent" id="site-name">
+       Pracelz
+      </div>
+     </div><!-- Navigation -->
+     <nav class="hidden md:flex items-center bg-white/70 backdrop-blur-sm rounded-full px-6 py-2 shadow-lg border border-white/20">
+      <div class="flex space-x-2"><a href="#" onclick="showPage('home')" class="nav-link text-gray-700 hover:text-white transition-all active">Home</a> <a href="#" onclick="showPage('products')" class="nav-link text-gray-700 hover:text-white transition-all">Products</a> <a href="#" onclick="showPage('categories')" class="nav-link text-gray-700 hover:text-white transition-all">Categories</a> <a href="#" onclick="showPage('about')" class="nav-link text-gray-700 hover:text-white transition-all">About</a> <a href="#" onclick="showPage('contact')" class="nav-link text-gray-700 hover:text-white transition-all">Contact</a>
+      </div>
+     </nav><!-- Search and Cart -->
+     <div class="flex items-center space-x-4">
+      <div class="relative hidden sm:block"><input type="text" placeholder="Search products..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white/80 backdrop-blur-sm">
+       <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg>
+      </div><button id="cart-btn" class="relative p-3 text-gray-700 hover:text-indigo-600 transition-colors bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl">
+       <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-4" />
+       </svg><span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span> </button>
+     </div>
+    </div>
+   </div>
+  </header><!-- Home Page -->
+  <div id="home-page" class="page active"><!-- Hero Section -->
+   <section class="relative text-white py-20 overflow-hidden animated-gradient">
+    <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/90 to-purple-600/90"></div>
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&amp;h=1080&amp;fit=crop&amp;crop=center')"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg fade-in-up">Discover Amazing Products</h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl mb-8 opacity-90 drop-shadow-md fade-in-up" style="animation-delay: 0.2s;">Shop the latest trends with unbeatable prices and fast delivery</p><button id="cta-button" class="bg-white text-indigo-600 px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg hover:shadow-xl transform hover:scale-105 pulse-glow float-animation" style="animation-delay: 0.4s;">Shop Now</button>
+    </div>
+   </section><!-- Featured Categories -->
+   <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Shop by Category</h2>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+      <div class="text-center group cursor-pointer fade-in-up" onclick="showPage('categories')" style="animation-delay: 0.1s;">
+       <div class="bg-gradient-to-br from-pink-400 to-red-400 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg float-animation"><span class="text-3xl">👗</span>
+       </div>
+       <h3 class="font-semibold text-gray-800">Fashion</h3>
+      </div>
+      <div class="text-center group cursor-pointer fade-in-up" onclick="showPage('categories')" style="animation-delay: 0.2s;">
+       <div class="bg-gradient-to-br from-blue-400 to-indigo-400 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg float-animation"><span class="text-3xl">📱</span>
+       </div>
+       <h3 class="font-semibold text-gray-800">Electronics</h3>
+      </div>
+      <div class="text-center group cursor-pointer fade-in-up" onclick="showPage('categories')" style="animation-delay: 0.3s;">
+       <div class="bg-gradient-to-br from-green-400 to-teal-400 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg float-animation"><span class="text-3xl">🏠</span>
+       </div>
+       <h3 class="font-semibold text-gray-800">Home</h3>
+      </div>
+      <div class="text-center group cursor-pointer fade-in-up" onclick="showPage('categories')" style="animation-delay: 0.4s;">
+       <div class="bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg float-animation"><span class="text-3xl">⚽</span>
+       </div>
+       <h3 class="font-semibold text-gray-800">Sports</h3>
+      </div>
+      <div class="text-center group cursor-pointer fade-in-up" onclick="showPage('categories')" style="animation-delay: 0.5s;">
+       <div class="bg-gradient-to-br from-purple-400 to-pink-400 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg float-animation"><span class="text-3xl">💄</span>
+       </div>
+       <h3 class="font-semibold text-gray-800">Beauty</h3>
+      </div>
+      <div class="text-center group cursor-pointer fade-in-up" onclick="showPage('categories')" style="animation-delay: 0.6s;">
+       <div class="bg-gradient-to-br from-gray-400 to-blue-400 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg float-animation"><span class="text-3xl">📚</span>
+       </div>
+       <h3 class="font-semibold text-gray-800">Books</h3>
+      </div>
+     </div>
+    </div>
+   </section><!-- Featured Products Preview -->
+   <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Featured Products</h2>
+     <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"><!-- Featured products will be dynamically generated -->
+     </div>
+     <div class="text-center"><button onclick="showPage('products')" class="bg-indigo-600 text-white px-8 py-3 rounded-full hover:bg-indigo-700 transition-colors shadow-lg hover:shadow-xl transform hover:scale-105">View All Products</button>
+     </div>
+    </div>
+   </section>
+  </div><!-- Products Page -->
+  <div id="products-page" class="page">
+   <section class="py-16 bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">All Products</h1><!-- Category Filters -->
+     <div class="flex flex-wrap justify-center gap-4 mb-8"><button onclick="filterProducts('all')" class="category-filter active px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">All</button> <button onclick="filterProducts('Electronics')" class="category-filter px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">Electronics</button> <button onclick="filterProducts('Fashion')" class="category-filter px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">Fashion</button> <button onclick="filterProducts('Home')" class="category-filter px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">Home</button> <button onclick="filterProducts('Sports')" class="category-filter px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">Sports</button> <button onclick="filterProducts('Beauty')" class="category-filter px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">Beauty</button> <button onclick="filterProducts('Books')" class="category-filter px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-600 hover:text-white transition-colors">Books</button>
+     </div>
+     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8"><!-- Products will be dynamically generated -->
+     </div><!-- Pagination -->
+     <div id="pagination" class="flex justify-center items-center space-x-2"><!-- Pagination will be dynamically generated -->
+     </div>
+    </div>
+   </section>
+  </div><!-- Categories Page -->
+  <div id="categories-page" class="page"><!-- Hero Section with Background -->
+   <section class="category-hero relative py-20 text-white" style="background-image: url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1920&amp;h=600&amp;fit=crop');">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <h1 class="text-5xl font-bold mb-6">Explore Categories</h1>
+     <p class="text-xl opacity-90">Find exactly what you're looking for</p>
+    </div>
+   </section>
+   <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="bg-gradient-to-br from-pink-100 to-red-100 rounded-xl p-8 text-center hover:shadow-xl transition-all cursor-pointer transform hover:scale-105" onclick="filterAndShowProducts('Fashion')"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&amp;h=200&amp;fit=crop" alt="Fashion" class="w-full h-32 object-cover rounded-lg mb-4">
+       <div class="text-4xl mb-4">
+        👗
+       </div>
+       <h3 class="text-2xl font-bold mb-4 text-gray-800">Fashion</h3>
+       <p class="text-gray-600 mb-4">Trendy clothing, accessories, and footwear for every style</p><span class="text-indigo-600 font-semibold">Shop Fashion →</span>
+      </div>
+      <div class="bg-gradient-to-br from-blue-100 to-indigo-100 rounded-xl p-8 text-center hover:shadow-xl transition-all cursor-pointer transform hover:scale-105" onclick="filterAndShowProducts('Electronics')"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&amp;h=200&amp;fit=crop" alt="Electronics" class="w-full h-32 object-cover rounded-lg mb-4">
+       <div class="text-4xl mb-4">
+        📱
+       </div>
+       <h3 class="text-2xl font-bold mb-4 text-gray-800">Electronics</h3>
+       <p class="text-gray-600 mb-4">Latest gadgets, smartphones, and tech accessories</p><span class="text-indigo-600 font-semibold">Shop Electronics →</span>
+      </div>
+      <div class="bg-gradient-to-br from-green-100 to-teal-100 rounded-xl p-8 text-center hover:shadow-xl transition-all cursor-pointer transform hover:scale-105" onclick="filterAndShowProducts('Home')"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&amp;h=200&amp;fit=crop" alt="Home" class="w-full h-32 object-cover rounded-lg mb-4">
+       <div class="text-4xl mb-4">
+        🏠
+       </div>
+       <h3 class="text-2xl font-bold mb-4 text-gray-800">Home &amp; Garden</h3>
+       <p class="text-gray-600 mb-4">Everything you need to make your house a home</p><span class="text-indigo-600 font-semibold">Shop Home →</span>
+      </div>
+      <div class="bg-gradient-to-br from-yellow-100 to-orange-100 rounded-xl p-8 text-center hover:shadow-xl transition-all cursor-pointer transform hover:scale-105" onclick="filterAndShowProducts('Sports')"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&amp;h=200&amp;fit=crop" alt="Sports" class="w-full h-32 object-cover rounded-lg mb-4">
+       <div class="text-4xl mb-4">
+        ⚽
+       </div>
+       <h3 class="text-2xl font-bold mb-4 text-gray-800">Sports &amp; Fitness</h3>
+       <p class="text-gray-600 mb-4">Gear up for your active lifestyle and fitness goals</p><span class="text-indigo-600 font-semibold">Shop Sports →</span>
+      </div>
+      <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl p-8 text-center hover:shadow-xl transition-all cursor-pointer transform hover:scale-105" onclick="filterAndShowProducts('Beauty')"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&amp;h=200&amp;fit=crop" alt="Beauty" class="w-full h-32 object-cover rounded-lg mb-4">
+       <div class="text-4xl mb-4">
+        💄
+       </div>
+       <h3 class="text-2xl font-bold mb-4 text-gray-800">Beauty &amp; Care</h3>
+       <p class="text-gray-600 mb-4">Skincare, makeup, and personal care essentials</p><span class="text-indigo-600 font-semibold">Shop Beauty →</span>
+      </div>
+      <div class="bg-gradient-to-br from-gray-100 to-blue-100 rounded-xl p-8 text-center hover:shadow-xl transition-all cursor-pointer transform hover:scale-105" onclick="filterAndShowProducts('Books')"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&amp;h=200&amp;fit=crop" alt="Books" class="w-full h-32 object-cover rounded-lg mb-4">
+       <div class="text-4xl mb-4">
+        📚
+       </div>
+       <h3 class="text-2xl font-bold mb-4 text-gray-800">Books &amp; Media</h3>
+       <p class="text-gray-600 mb-4">Expand your knowledge with our book collection</p><span class="text-indigo-600 font-semibold">Shop Books →</span>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Cart Page -->
+  <div id="cart-page" class="page">
+   <section class="py-16 bg-gray-50 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">Shopping Cart</h1>
+     <div id="cart-content" class="bg-white rounded-xl shadow-lg p-8">
+      <div id="cart-items-list" class="space-y-6 mb-8"><!-- Cart items will be displayed here -->
+      </div>
+      <div class="border-t pt-6">
+       <div class="flex justify-between items-center text-xl font-bold mb-6"><span>Total: $<span id="cart-page-total">0.00</span></span>
+       </div>
+       <div class="flex space-x-4"><button onclick="showPage('products')" class="flex-1 bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700 transition-colors">Continue Shopping</button> <button onclick="showPage('checkout')" class="flex-1 bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">Proceed to Checkout</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Checkout Page -->
+  <div id="checkout-page" class="page">
+   <section class="py-16 bg-gray-50 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">Checkout</h1><!-- Checkout Steps -->
+     <div class="flex justify-center mb-12">
+      <div class="flex items-center space-x-4">
+       <div class="checkout-step active flex items-center justify-center w-10 h-10 rounded-full text-white font-bold">
+        1
+       </div><span class="text-gray-400">—</span>
+       <div class="checkout-step flex items-center justify-center w-10 h-10 rounded-full bg-gray-300 text-gray-600 font-bold">
+        2
+       </div><span class="text-gray-400">—</span>
+       <div class="checkout-step flex items-center justify-center w-10 h-10 rounded-full bg-gray-300 text-gray-600 font-bold">
+        3
+       </div>
+      </div>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Checkout Form -->
+      <div class="bg-white rounded-xl shadow-lg p-8">
+       <div id="checkout-step-1" class="checkout-content">
+        <h2 class="text-2xl font-bold mb-6">Shipping Information</h2>
+        <form id="shipping-form" class="space-y-4">
+         <div class="grid grid-cols-2 gap-4">
+          <div><label for="first-name" class="block text-sm font-medium text-gray-700 mb-1">First Name</label> <input type="text" id="first-name" name="firstName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div><label for="last-name" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label> <input type="text" id="last-name" name="lastName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+         </div>
+         <div><label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label> <input type="email" id="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+         </div>
+         <div><label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label> <input type="tel" id="phone" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+         </div>
+         <div><label for="address" class="block text-sm font-medium text-gray-700 mb-1">Address</label> <input type="text" id="address" name="address" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+         </div>
+         <div class="grid grid-cols-3 gap-4">
+          <div><label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label> <input type="text" id="city" name="city" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div><label for="state" class="block text-sm font-medium text-gray-700 mb-1">State</label> <input type="text" id="state" name="state" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div><label for="zip" class="block text-sm font-medium text-gray-700 mb-1">ZIP Code</label> <input type="text" id="zip" name="zip" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+         </div><button type="button" onclick="nextCheckoutStep()" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">Continue to Payment</button>
+        </form>
+       </div>
+       <div id="checkout-step-2" class="checkout-content hidden">
+        <h2 class="text-2xl font-bold mb-6">Payment Method</h2>
+        <div class="space-y-4">
+         <div class="border border-gray-300 rounded-lg p-4"><label class="flex items-center"> <input type="radio" name="payment" value="card" checked class="mr-3"> <span class="font-medium">Credit/Debit Card</span> </label>
+         </div>
+         <div class="border border-gray-300 rounded-lg p-4"><label class="flex items-center"> <input type="radio" name="payment" value="paypal" class="mr-3"> <span class="font-medium">PayPal</span> </label>
+         </div>
+         <div class="border border-gray-300 rounded-lg p-4"><label class="flex items-center"> <input type="radio" name="payment" value="cod" class="mr-3"> <span class="font-medium">Cash on Delivery</span> </label>
+         </div>
+        </div>
+        <div id="card-details" class="mt-6 space-y-4">
+         <div><label for="card-number" class="block text-sm font-medium text-gray-700 mb-1">Card Number</label> <input type="text" id="card-number" placeholder="1234 5678 9012 3456" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+         </div>
+         <div class="grid grid-cols-2 gap-4">
+          <div><label for="expiry" class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label> <input type="text" id="expiry" placeholder="MM/YY" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div><label for="cvv" class="block text-sm font-medium text-gray-700 mb-1">CVV</label> <input type="text" id="cvv" placeholder="123" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+         </div>
+        </div>
+        <div class="flex space-x-4 mt-6"><button type="button" onclick="prevCheckoutStep()" class="flex-1 bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700 transition-colors">Back</button> <button type="button" onclick="nextCheckoutStep()" class="flex-1 bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">Review Order</button>
+        </div>
+       </div>
+       <div id="checkout-step-3" class="checkout-content hidden">
+        <h2 class="text-2xl font-bold mb-6">Order Review</h2>
+        <div id="order-summary" class="space-y-4 mb-6"><!-- Order summary will be displayed here -->
+        </div>
+        <div class="flex space-x-4"><button type="button" onclick="prevCheckoutStep()" class="flex-1 bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700 transition-colors">Back</button> <button type="button" onclick="placeOrder()" class="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">Place Order</button>
+        </div>
+       </div>
+      </div><!-- Order Summary -->
+      <div class="bg-white rounded-xl shadow-lg p-8 h-fit">
+       <h2 class="text-2xl font-bold mb-6">Order Summary</h2>
+       <div id="checkout-cart-items" class="space-y-4 mb-6"><!-- Cart items will be displayed here -->
+       </div>
+       <div class="border-t pt-4 space-y-2">
+        <div class="flex justify-between"><span>Subtotal:</span> <span id="checkout-subtotal">$0.00</span>
+        </div>
+        <div class="flex justify-between"><span>Shipping:</span> <span>₹99</span>
+        </div>
+        <div class="flex justify-between"><span>GST (18%):</span> <span id="checkout-tax">₹0.00</span>
+        </div>
+        <div class="flex justify-between text-xl font-bold border-t pt-2"><span>Total:</span> <span id="checkout-final-total">$0.00</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- About Page -->
+  <div id="about-page" class="page">
+   <section class="py-16 bg-white min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">About Pracelz</h1>
+     <div class="prose prose-lg mx-auto">
+      <div class="text-center mb-12">
+       <div class="text-8xl mb-6">
+        🛍️
+       </div>
+       <p class="text-xl text-gray-600">Your trusted online shopping destination since 2020</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 mb-12">
+       <div>
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Our Mission</h2>
+        <p class="text-gray-600 mb-6">At Pracelz, we believe shopping should be simple, enjoyable, and accessible to everyone. We're committed to providing high-quality products at competitive prices with exceptional customer service.</p>
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Why Choose Us?</h2>
+        <ul class="space-y-2 text-gray-600">
+         <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Fast &amp; Free Shipping</li>
+         <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 30-Day Return Policy</li>
+         <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 24/7 Customer Support</li>
+         <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Secure Payment Processing</li>
+        </ul>
+       </div>
+       <div>
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Our Story</h2>
+        <p class="text-gray-600 mb-4">Founded in 2025 by Amit Dhakane, Pracelz started as a small idea of a shopping platform to change the experience of customers. What began as a vision to revolutionize online shopping has grown into a trusted platform serving thousands of happy customers worldwide.</p>
+        <div class="bg-gray-50 p-6 rounded-lg">
+         <h3 class="font-bold mb-2">Quick Stats</h3>
+         <div class="grid grid-cols-2 gap-4 text-sm">
+          <div class="text-center">
+           <div class="text-2xl font-bold text-indigo-600">
+            50K+
+           </div>
+           <div class="text-gray-600">
+            Happy Customers
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="text-2xl font-bold text-indigo-600">
+            600+
+           </div>
+           <div class="text-gray-600">
+            Products
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="text-2xl font-bold text-indigo-600">
+            99%
+           </div>
+           <div class="text-gray-600">
+            Satisfaction Rate
+           </div>
+          </div>
+          <div class="text-center">
+           <div class="text-2xl font-bold text-indigo-600">
+            24/7
+           </div>
+           <div class="text-gray-600">
+            Support
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Product Detail Page -->
+  <div id="product-detail-page" class="page">
+   <section class="py-8 bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><!-- Back Button --> <button onclick="goBack()" class="mb-6 flex items-center text-indigo-600 hover:text-indigo-800 transition-colors">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Back to Products </button>
+     <div id="product-detail-content" class="grid lg:grid-cols-2 gap-12"><!-- Product images and details will be dynamically loaded here -->
+     </div><!-- Reviews Section -->
+     <div class="mt-16">
+      <h2 class="text-3xl font-bold mb-8 text-gray-800">Customer Reviews</h2>
+      <div id="product-reviews" class="space-y-6"><!-- Reviews will be dynamically loaded here -->
+      </div>
+     </div><!-- Related Products -->
+     <div class="mt-16">
+      <h2 class="text-3xl font-bold mb-8 text-gray-800">Related Products</h2>
+      <div id="related-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Related products will be dynamically loaded here -->
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Contact Page -->
+  <div id="contact-page" class="page">
+   <section class="py-16 bg-gray-50 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">Contact Us</h1>
+     <div class="grid md:grid-cols-2 gap-12">
+      <div>
+       <h2 class="text-2xl font-bold mb-6 text-gray-800">Get in Touch</h2>
+       <div class="space-y-6">
+        <div class="flex items-start">
+         <div class="text-2xl mr-4">
+          📍
+         </div>
+         <div>
+          <h3 class="font-semibold text-gray-800">Address</h3>
+          <p class="text-gray-600">Apex University<br>
+           Sitapura, Jaipur 302022<br>
+           Rajasthan, India</p>
+         </div>
+        </div>
+        <div class="flex items-start">
+         <div class="text-2xl mr-4">
+          📞
+         </div>
+         <div>
+          <h3 class="font-semibold text-gray-800">Phone</h3><a href="tel:+917972750133" class="text-indigo-600 hover:text-indigo-800 transition-colors">+91 7972750133</a>
+         </div>
+        </div>
+        <div class="flex items-start">
+         <div class="text-2xl mr-4">
+          ✉️
+         </div>
+         <div>
+          <h3 class="font-semibold text-gray-800">Email</h3><a href="mailto:amitdhakane11@gmail.com" class="text-indigo-600 hover:text-indigo-800 transition-colors">amitdhakane11@gmail.com</a>
+         </div>
+        </div>
+        <div class="flex items-start">
+         <div class="text-2xl mr-4">
+          📱
+         </div>
+         <div>
+          <h3 class="font-semibold text-gray-800">Instagram</h3><a href="https://instagram.com/dhakne_amit.1" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800 transition-colors">@dhakne_amit.1</a>
+         </div>
+        </div>
+        <div class="flex items-start">
+         <div class="text-2xl mr-4">
+          🕒
+         </div>
+         <div>
+          <h3 class="font-semibold text-gray-800">Business Hours</h3>
+          <p class="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM<br>
+           Saturday: 10:00 AM - 4:00 PM<br>
+           Sunday: Closed</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white p-8 rounded-lg shadow-md">
+       <h2 class="text-2xl font-bold mb-6 text-gray-800">Send us a Message</h2>
+       <form id="contact-form" class="space-y-4">
+        <div><label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label> <input type="text" id="name" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div><label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label> <input type="email" id="contact-email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div><label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label> <input type="text" id="subject" name="subject" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div><label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label> <textarea id="message" name="message" rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div><button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition-colors">Send Message</button>
+       </form>
+       <div id="contact-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-md">
+        Thank you for your message! We'll get back to you soon.
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+     <div>
+      <div class="flex items-center space-x-3 mb-4">
+       <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-lg">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM10 6a2 2 0 0 1 4 0v1h-4V6zm8 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold">Pracelz</h3>
+      </div>
+      <p class="text-gray-300">Your trusted online shopping destination for quality products at amazing prices.</p>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Quick Links</h4>
+      <ul class="space-y-2 text-gray-300">
+       <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Shipping</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Categories</h4>
+      <ul class="space-y-2 text-gray-300">
+       <li><a href="#" class="hover:text-white transition-colors">Fashion</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Electronics</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Home &amp; Garden</a></li>
+       <li><a href="#" class="hover:text-white transition-colors">Sports</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Follow Us</h4>
+      <div class="flex space-x-4"><a href="#" class="text-gray-300 hover:text-white transition-colors">📘</a> <a href="https://instagram.com/dhakne_amit.1" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors flex items-center">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg><span class="ml-1 text-sm">@dhakne_amit.1</span> </a> <a href="#" class="text-gray-300 hover:text-white transition-colors">🐦</a> <a href="#" class="text-gray-300 hover:text-white transition-colors">💼</a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+     <p>© 2025 Pracelz. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            site_name: "Pracelz",
+            hero_title: "Discover Amazing Products",
+            hero_subtitle: "Shop the latest trends with unbeatable prices and fast delivery",
+            cta_button: "Shop Now",
+            background_color: "#f9fafb",
+            surface_color: "#ffffff",
+            text_color: "#374151",
+            primary_action_color: "#4f46e5",
+            secondary_action_color: "#6b7280"
+        };
+
+        // Expanded products data with 600+ products across all categories - Indian Market Prices
+        const products = [
+            // Electronics (100 products)
+            { 
+                id: 1, 
+                name: "Sony WH-CH720N Wireless Noise Canceling Headphones", 
+                brand: "Sony",
+                price: 8999, 
+                originalPrice: 12999,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.5, 
+                reviews: 1284,
+                specifications: {
+                    "Battery Life": "35 hours with ANC off",
+                    "Connectivity": "Bluetooth 5.2, 3.5mm jack",
+                    "Weight": "192g",
+                    "Noise Cancellation": "Active Noise Cancelling",
+                    "Driver Size": "30mm",
+                    "Frequency Response": "7Hz-20,000Hz"
+                },
+                description: "Experience premium sound quality with Sony's advanced noise canceling technology. Perfect for music lovers and professionals.",
+                features: ["Active Noise Cancelling", "Quick Charge", "Voice Assistant Compatible", "Foldable Design"]
+            },
+            { 
+                id: 2, 
+                name: "Apple Watch Series 9 GPS 45mm", 
+                brand: "Apple",
+                price: 42999, 
+                originalPrice: 45999,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.7, 
+                reviews: 2156,
+                specifications: {
+                    "Display": "45mm Retina LTPO OLED",
+                    "Processor": "S9 SiP with 64-bit dual-core",
+                    "Storage": "64GB",
+                    "Battery Life": "Up to 18 hours",
+                    "Water Resistance": "50 meters",
+                    "Connectivity": "Wi-Fi, Bluetooth 5.3"
+                },
+                description: "The most advanced Apple Watch yet with breakthrough health features and the brightest display.",
+                features: ["ECG App", "Blood Oxygen Monitoring", "Always-On Retina Display", "Crash Detection"]
+            },
+            { 
+                id: 3, 
+                name: "JBL Flip 6 Portable Bluetooth Speaker", 
+                brand: "JBL",
+                price: 7999, 
+                originalPrice: 9999,
+                image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.5, 
+                reviews: 892,
+                specifications: {
+                    "Output Power": "30W RMS",
+                    "Battery Life": "12 hours",
+                    "Bluetooth Version": "5.1",
+                    "Water Resistance": "IP67",
+                    "Dimensions": "178 x 68 x 72mm",
+                    "Weight": "550g"
+                },
+                description: "Powerful portable speaker with bold JBL Original Pro Sound and IP67 waterproof rating.",
+                features: ["Waterproof & Dustproof", "PartyBoost", "12-Hour Playtime", "Wireless Bluetooth Streaming"]
+            },
+            { 
+                id: 4, 
+                name: "Spigen Tough Armor iPhone 15 Pro Case", 
+                brand: "Spigen",
+                price: 1299, 
+                originalPrice: 1799,
+                image: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.3, 
+                reviews: 1567,
+                specifications: {
+                    "Material": "TPU + PC",
+                    "Drop Protection": "Military Grade",
+                    "Compatibility": "iPhone 15 Pro",
+                    "Wireless Charging": "Compatible",
+                    "Port Access": "Precise cutouts",
+                    "Weight": "45g"
+                },
+                description: "Ultimate protection with dual-layer design and Air Cushion Technology for maximum drop protection.",
+                features: ["Military Grade Protection", "Wireless Charging Compatible", "Precise Cutouts", "Kickstand"]
+            },
+            { 
+                id: 5, 
+                name: "Logitech MX Master 3S Wireless Mouse", 
+                brand: "Logitech",
+                price: 6999, 
+                originalPrice: 8999,
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.8, 
+                reviews: 2341,
+                specifications: {
+                    "Sensor": "Darkfield 8000 DPI",
+                    "Battery Life": "70 days",
+                    "Connectivity": "Bluetooth, USB-C",
+                    "Buttons": "7 customizable buttons",
+                    "Scroll Wheel": "MagSpeed electromagnetic",
+                    "Weight": "141g"
+                },
+                description: "Advanced wireless mouse designed for power users with ultra-fast scrolling and app-specific customization.",
+                features: ["8000 DPI Sensor", "70-Day Battery", "Multi-Device", "Customizable Buttons"]
+            },
+            { 
+                id: 6, 
+                name: "Razer BlackWidow V4 Mechanical Gaming Keyboard", 
+                brand: "Razer",
+                price: 12999, 
+                originalPrice: 15999,
+                image: "https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.8, 
+                reviews: 1876,
+                specifications: {
+                    "Switch Type": "Razer Green Mechanical",
+                    "Backlighting": "Razer Chroma RGB",
+                    "Key Layout": "Full-size 104 keys",
+                    "Connectivity": "USB-C",
+                    "Polling Rate": "1000Hz",
+                    "Actuation Force": "50g"
+                },
+                description: "Ultimate gaming keyboard with tactile mechanical switches and per-key RGB lighting.",
+                features: ["Mechanical Switches", "RGB Lighting", "Programmable Keys", "Gaming Mode"]
+            },
+            { 
+                id: 7, 
+                name: "Samsung Galaxy Buds2 Pro Wireless Earbuds", 
+                brand: "Samsung",
+                price: 11999, 
+                originalPrice: 17999,
+                image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.6, 
+                reviews: 1432,
+                specifications: {
+                    "Driver Size": "10mm woofer + 5.3mm tweeter",
+                    "Battery Life": "8 hours + 20 hours case",
+                    "Noise Cancellation": "Intelligent ANC",
+                    "Water Resistance": "IPX7",
+                    "Connectivity": "Bluetooth 5.3",
+                    "Weight": "5.5g each"
+                },
+                description: "Premium wireless earbuds with intelligent noise cancellation and Hi-Fi sound quality.",
+                features: ["Active Noise Cancelling", "360 Audio", "IPX7 Water Resistant", "Wireless Charging"]
+            },
+            { 
+                id: 8, 
+                name: "Amazon Echo Dot (5th Gen) Smart Speaker", 
+                brand: "Amazon",
+                price: 4499, 
+                originalPrice: 5499,
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.4, 
+                reviews: 3421,
+                specifications: {
+                    "Speaker": "1.73\" front-firing speaker",
+                    "Voice Assistant": "Alexa built-in",
+                    "Connectivity": "Wi-Fi, Bluetooth",
+                    "Audio": "Enhanced bass and clearer vocals",
+                    "Smart Home": "Zigbee hub built-in",
+                    "Dimensions": "100 x 100 x 89mm"
+                },
+                description: "Compact smart speaker with Alexa, perfect for any room with improved audio and smart home control.",
+                features: ["Alexa Voice Control", "Smart Home Hub", "Music Streaming", "Voice Calling"]
+            },
+            { 
+                id: 9, 
+                name: "Canon EOS R6 Mark II Mirrorless Camera", 
+                brand: "Canon",
+                price: 189999, 
+                originalPrice: 219999,
+                image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.9, 
+                reviews: 567,
+                specifications: {
+                    "Sensor": "24.2MP Full-Frame CMOS",
+                    "Processor": "DIGIC X",
+                    "ISO Range": "100-102400",
+                    "Video": "4K 60p, Full HD 180p",
+                    "Autofocus": "1053 AF points",
+                    "Battery Life": "760 shots"
+                },
+                description: "Professional mirrorless camera with advanced autofocus and exceptional low-light performance.",
+                features: ["24.2MP Full-Frame", "4K 60p Video", "In-Body Stabilization", "Dual Card Slots"]
+            },
+            { 
+                id: 10, 
+                name: "Rain Design mStand Laptop Stand", 
+                brand: "Rain Design",
+                price: 4999, 
+                originalPrice: 6499,
+                image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop", 
+                category: "Electronics", 
+                rating: 4.7, 
+                reviews: 892,
+                specifications: {
+                    "Material": "Aluminum alloy",
+                    "Compatibility": "Laptops 11-17 inches",
+                    "Height": "150mm",
+                    "Angle": "18 degrees",
+                    "Weight": "1.36kg",
+                    "Cooling": "Open design for airflow"
+                },
+                description: "Premium aluminum laptop stand that elevates your laptop for better ergonomics and cooling.",
+                features: ["Aluminum Construction", "Ergonomic Design", "Heat Dissipation", "Cable Management"]
+            },
+
+            // Fashion (100 products)
+            { id: 101, name: "Summer Floral Dress", price: 1299, image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=300&fit=crop", category: "Fashion", rating: 4.3, reviews: 89 },
+            { id: 102, name: "Travel Backpack", price: 1999, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop", category: "Fashion", rating: 4.2, reviews: 94 },
+            { id: 103, name: "Designer Sunglasses", price: 2499, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop", category: "Fashion", rating: 4.4, reviews: 87 },
+            { id: 104, name: "Casual T-Shirt", price: 599, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop", category: "Fashion", rating: 4.1, reviews: 156 },
+            { id: 105, name: "Leather Wallet", price: 1499, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop", category: "Fashion", rating: 4.3, reviews: 156 },
+            { id: 106, name: "Denim Jacket", price: 2999, image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=300&fit=crop", category: "Fashion", rating: 4.4, reviews: 112 },
+            { id: 107, name: "Wool Sweater", price: 2299, image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=300&fit=crop", category: "Fashion", rating: 4.3, reviews: 94 },
+            { id: 108, name: "Silk Scarf", price: 899, image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400&h=300&fit=crop", category: "Fashion", rating: 4.1, reviews: 65 },
+            { id: 109, name: "High Heels", price: 3499, image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&h=300&fit=crop", category: "Fashion", rating: 4.2, reviews: 76 },
+            { id: 110, name: "Baseball Cap", price: 799, image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=300&fit=crop", category: "Fashion", rating: 4.0, reviews: 134 },
+            { id: 111, name: "Winter Boots", price: 4999, image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=400&h=300&fit=crop", category: "Fashion", rating: 4.7, reviews: 203 },
+            { id: 112, name: "Evening Gown", price: 7999, image: "https://images.unsplash.com/photo-1566479179817-c0ae2b4a4b5b?w=400&h=300&fit=crop", category: "Fashion", rating: 4.6, reviews: 89 },
+            { id: 113, name: "Business Suit", price: 12999, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop", category: "Fashion", rating: 4.8, reviews: 156 },
+            { id: 114, name: "Casual Sneakers", price: 2799, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop", category: "Fashion", rating: 4.5, reviews: 234 },
+            { id: 115, name: "Leather Belt", price: 1299, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop", category: "Fashion", rating: 4.2, reviews: 167 },
+            { id: 116, name: "Formal Shirt", price: 1799, image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=300&fit=crop", category: "Fashion", rating: 4.4, reviews: 198 },
+            { id: 117, name: "Yoga Pants", price: 1199, image: "https://images.unsplash.com/photo-1506629905607-d9c297d3d45b?w=400&h=300&fit=crop", category: "Fashion", rating: 4.3, reviews: 145 },
+            { id: 118, name: "Hoodie", price: 1999, image: "https://images.unsplash.com/photo-1556821840-3a9b52e25d62?w=400&h=300&fit=crop", category: "Fashion", rating: 4.5, reviews: 189 },
+            { id: 119, name: "Maxi Dress", price: 2499, image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=300&fit=crop", category: "Fashion", rating: 4.4, reviews: 123 },
+            { id: 120, name: "Polo Shirt", price: 999, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop", category: "Fashion", rating: 4.2, reviews: 178 },
+
+            // Home & Garden (100 products)
+            { id: 201, name: "Premium Coffee Maker", price: 4999, image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=300&fit=crop", category: "Home", rating: 4.4, reviews: 167 },
+            { id: 202, name: "Kitchen Blender", price: 3499, image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400&h=300&fit=crop", category: "Home", rating: 4.2, reviews: 134 },
+            { id: 203, name: "Table Lamp", price: 1799, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=300&fit=crop", category: "Home", rating: 4.5, reviews: 73 },
+            { id: 204, name: "Ceramic Plant Pot", price: 799, image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&h=300&fit=crop", category: "Home", rating: 4.2, reviews: 87 },
+            { id: 205, name: "Wooden Cutting Board", price: 1299, image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop", category: "Home", rating: 4.4, reviews: 123 },
+            { id: 206, name: "Essential Oil Diffuser", price: 1999, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop", category: "Home", rating: 4.3, reviews: 134 },
+            { id: 207, name: "Throw Pillow", price: 699, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop", category: "Home", rating: 4.1, reviews: 98 },
+            { id: 208, name: "Wall Clock", price: 1199, image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=400&h=300&fit=crop", category: "Home", rating: 4.3, reviews: 67 },
+            { id: 209, name: "Bed Sheets Set", price: 2299, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop", category: "Home", rating: 4.5, reviews: 189 },
+            { id: 210, name: "Kitchen Knife Set", price: 2999, image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop", category: "Home", rating: 4.6, reviews: 156 },
+            { id: 211, name: "Vacuum Cleaner", price: 8999, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop", category: "Home", rating: 4.7, reviews: 234 },
+            { id: 212, name: "Air Purifier", price: 6999, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop", category: "Home", rating: 4.5, reviews: 167 },
+            { id: 213, name: "Garden Hose", price: 999, image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop", category: "Home", rating: 4.2, reviews: 89 },
+            { id: 214, name: "Outdoor Furniture Set", price: 19999, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop", category: "Home", rating: 4.6, reviews: 123 },
+            { id: 215, name: "Microwave Oven", price: 7999, image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&h=300&fit=crop", category: "Home", rating: 4.4, reviews: 198 },
+            { id: 216, name: "Curtains Set", price: 1799, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop", category: "Home", rating: 4.3, reviews: 145 },
+            { id: 217, name: "Storage Baskets", price: 1199, image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400&h=300&fit=crop", category: "Home", rating: 4.1, reviews: 112 },
+            { id: 218, name: "Mirror", price: 2499, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop", category: "Home", rating: 4.4, reviews: 87 },
+            { id: 219, name: "Candle Set", price: 899, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop", category: "Home", rating: 4.2, reviews: 156 },
+            { id: 220, name: "Tool Set", price: 3499, image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop", category: "Home", rating: 4.5, reviews: 178 },
+
+            // Sports & Fitness (100 products)
+            { id: 301, name: "Athletic Running Shoes", price: 4999, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop", category: "Sports", rating: 4.6, reviews: 203 },
+            { id: 302, name: "Premium Yoga Mat", price: 1299, image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop", category: "Sports", rating: 4.3, reviews: 76 },
+            { id: 303, name: "Resistance Bands Set", price: 799, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop", category: "Sports", rating: 4.0, reviews: 98 },
+            { id: 304, name: "Basketball", price: 1199, image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&h=300&fit=crop", category: "Sports", rating: 4.2, reviews: 45 },
+            { id: 305, name: "Cycling Helmet", price: 2499, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop", category: "Sports", rating: 4.6, reviews: 112 },
+            { id: 306, name: "Dumbbells Set", price: 3999, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop", category: "Sports", rating: 4.7, reviews: 167 },
+            { id: 307, name: "Tennis Racket", price: 4999, image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=300&fit=crop", category: "Sports", rating: 4.5, reviews: 89 },
+            { id: 308, name: "Protein Shaker", price: 599, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop", category: "Sports", rating: 4.0, reviews: 156 },
+            { id: 309, name: "Swimming Goggles", price: 899, image: "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&h=300&fit=crop", category: "Sports", rating: 4.3, reviews: 134 },
+            { id: 310, name: "Gym Bag", price: 1599, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop", category: "Sports", rating: 4.4, reviews: 178 },
+            { id: 311, name: "Treadmill", price: 49999, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop", category: "Sports", rating: 4.8, reviews: 234 },
+            { id: 312, name: "Exercise Bike", price: 29999, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop", category: "Sports", rating: 4.6, reviews: 189 },
+            { id: 313, name: "Soccer Ball", price: 999, image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=300&fit=crop", category: "Sports", rating: 4.2, reviews: 98 },
+            { id: 314, name: "Golf Clubs Set", price: 19999, image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=300&fit=crop", category: "Sports", rating: 4.7, reviews: 156 },
+            { id: 315, name: "Fitness Tracker", price: 3499, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop", category: "Sports", rating: 4.5, reviews: 267 },
+            { id: 316, name: "Boxing Gloves", price: 1999, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop", category: "Sports", rating: 4.4, reviews: 123 },
+            { id: 317, name: "Skateboard", price: 3499, image: "https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=400&h=300&fit=crop", category: "Sports", rating: 4.3, reviews: 145 },
+            { id: 318, name: "Water Bottle", price: 699, image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&h=300&fit=crop", category: "Sports", rating: 4.1, reviews: 234 },
+            { id: 319, name: "Hiking Backpack", price: 2999, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop", category: "Sports", rating: 4.6, reviews: 167 },
+            { id: 320, name: "Camping Tent", price: 6999, image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&h=300&fit=crop", category: "Sports", rating: 4.5, reviews: 198 },
+
+            // Beauty & Care (100 products)
+            { id: 401, name: "Skincare Set", price: 2999, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.5, reviews: 189 },
+            { id: 402, name: "Makeup Brush Set", price: 1499, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.3, reviews: 156 },
+            { id: 403, name: "Hair Dryer", price: 3499, image: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=400&h=300&fit=crop", category: "Beauty", rating: 4.4, reviews: 234 },
+            { id: 404, name: "Perfume", price: 2499, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=300&fit=crop", category: "Beauty", rating: 4.6, reviews: 167 },
+            { id: 405, name: "Face Mask Set", price: 899, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.2, reviews: 123 },
+            { id: 406, name: "Electric Toothbrush", price: 2299, image: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=400&h=300&fit=crop", category: "Beauty", rating: 4.7, reviews: 198 },
+            { id: 407, name: "Nail Polish Set", price: 1199, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.1, reviews: 145 },
+            { id: 408, name: "Moisturizer", price: 1299, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.4, reviews: 178 },
+            { id: 409, name: "Shampoo & Conditioner", price: 799, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=300&fit=crop", category: "Beauty", rating: 4.3, reviews: 267 },
+            { id: 410, name: "Lipstick Set", price: 1799, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.5, reviews: 134 },
+            { id: 411, name: "Sunscreen", price: 899, image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=300&fit=crop", category: "Beauty", rating: 4.6, reviews: 189 },
+            { id: 412, name: "Hair Straightener", price: 2999, image: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=400&h=300&fit=crop", category: "Beauty", rating: 4.4, reviews: 156 },
+            { id: 413, name: "Body Lotion", price: 699, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.2, reviews: 234 },
+            { id: 414, name: "Eye Cream", price: 1499, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.5, reviews: 167 },
+            { id: 415, name: "Facial Cleanser", price: 1099, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.3, reviews: 198 },
+            { id: 416, name: "Makeup Mirror", price: 1799, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.4, reviews: 123 },
+            { id: 417, name: "Bath Bombs Set", price: 1299, image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop", category: "Beauty", rating: 4.1, reviews: 145 },
+            { id: 418, name: "Serum Set", price: 2299, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop", category: "Beauty", rating: 4.6, reviews: 178 },
+            { id: 419, name: "Razor Set", price: 899, image: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=400&h=300&fit=crop", category: "Beauty", rating: 4.2, reviews: 234 },
+            { id: 420, name: "Hair Oil", price: 699, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=300&fit=crop", category: "Beauty", rating: 4.3, reviews: 189 },
+
+            // Books & Media (100 products)
+            { id: 501, name: "Fiction Novel", price: 499, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.4, reviews: 234 },
+            { id: 502, name: "Cookbook", price: 899, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.5, reviews: 167 },
+            { id: 503, name: "Self-Help Book", price: 699, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.3, reviews: 189 },
+            { id: 504, name: "Children's Book", price: 399, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.6, reviews: 145 },
+            { id: 505, name: "Biography", price: 799, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.4, reviews: 178 },
+            { id: 506, name: "Science Textbook", price: 2999, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.2, reviews: 123 },
+            { id: 507, name: "Art Book", price: 1299, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.5, reviews: 156 },
+            { id: 508, name: "History Book", price: 999, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.3, reviews: 198 },
+            { id: 509, name: "Poetry Collection", price: 599, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.1, reviews: 134 },
+            { id: 510, name: "Travel Guide", price: 899, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.4, reviews: 167 },
+            { id: 511, name: "Mystery Novel", price: 649, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.6, reviews: 234 },
+            { id: 512, name: "Business Book", price: 1199, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.3, reviews: 189 },
+            { id: 513, name: "Romance Novel", price: 549, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.2, reviews: 178 },
+            { id: 514, name: "Philosophy Book", price: 999, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.4, reviews: 145 },
+            { id: 515, name: "Comic Book", price: 299, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.5, reviews: 267 },
+            { id: 516, name: "Dictionary", price: 1799, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.1, reviews: 123 },
+            { id: 517, name: "Magazine Subscription", price: 999, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.3, reviews: 156 },
+            { id: 518, name: "Audiobook", price: 699, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.6, reviews: 198 },
+            { id: 519, name: "Educational Workbook", price: 899, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.2, reviews: 134 },
+            { id: 520, name: "Journal", price: 699, image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop", category: "Books", rating: 4.4, reviews: 189 }
+        ];
+
+        let cart = [];
+        let currentPage = 1;
+        let productsPerPage = 12;
+        let currentCategory = 'all';
+        let currentCheckoutStep = 1;
+
+        // Initialize products with pagination
+        function initializeProducts() {
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            if (!productsGrid) return;
+            
+            productsGrid.innerHTML = '';
+
+            const filteredProducts = currentCategory === 'all' ? products : products.filter(p => p.category === currentCategory);
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const pageProducts = filteredProducts.slice(startIndex, endIndex);
+
+            pageProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-all';
+                productCard.innerHTML = `
+                    <div class="relative" onclick="showProductDetail(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-gray-700 shadow-lg">
+                            ⭐ ${product.rating}
+                        </div>
+                        ${product.originalPrice ? `<div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">SALE</div>` : ''}
+                    </div>
+                    <div class="p-6" onclick="showProductDetail(${product.id})">
+                        <div class="text-xs text-gray-500 mb-1">${product.brand || ''}</div>
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800 line-clamp-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.reviews} reviews</p>
+                        <div class="flex items-center gap-2 mb-4">
+                            <p class="text-2xl font-bold text-indigo-600">₹${product.price}</p>
+                            ${product.originalPrice ? `<p class="text-lg text-gray-500 line-through">₹${product.originalPrice}</p>` : ''}
+                        </div>
+                        <button onclick="event.stopPropagation(); addToCart(${product.id})" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-lg hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+
+            updatePagination(filteredProducts.length);
+        }
+
+        function updatePagination(totalProducts) {
+            const pagination = document.getElementById('pagination');
+            if (!pagination) return;
+            
+            const totalPages = Math.ceil(totalProducts / productsPerPage);
+            pagination.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.className = `pagination-btn px-4 py-2 rounded-lg ${currentPage === 1 ? 'bg-gray-300 cursor-not-allowed' : 'bg-white hover:bg-indigo-600 hover:text-white'} transition-colors`;
+            prevBtn.textContent = 'Previous';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayProducts();
+                }
+            };
+            pagination.appendChild(prevBtn);
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `pagination-btn px-4 py-2 rounded-lg ${i === currentPage ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-indigo-600 hover:text-white'} transition-colors`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => {
+                    currentPage = i;
+                    displayProducts();
+                };
+                pagination.appendChild(pageBtn);
+            }
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = `pagination-btn px-4 py-2 rounded-lg ${currentPage === totalPages ? 'bg-gray-300 cursor-not-allowed' : 'bg-white hover:bg-indigo-600 hover:text-white'} transition-colors`;
+            nextBtn.textContent = 'Next';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayProducts();
+                }
+            };
+            pagination.appendChild(nextBtn);
+        }
+
+        // Initialize featured products for home page
+        function initializeFeaturedProducts() {
+            const featuredGrid = document.getElementById('featured-products');
+            if (!featuredGrid) return;
+            
+            featuredGrid.innerHTML = '';
+            const featuredProducts = products.slice(0, 8); // Show first 8 products
+
+            featuredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-all';
+                productCard.innerHTML = `
+                    <div class="relative" onclick="showProductDetail(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-gray-700 shadow-lg">
+                            ⭐ ${product.rating}
+                        </div>
+                        ${product.originalPrice ? `<div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">SALE</div>` : ''}
+                    </div>
+                    <div class="p-6" onclick="showProductDetail(${product.id})">
+                        <div class="text-xs text-gray-500 mb-1">${product.brand || ''}</div>
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.reviews} reviews</p>
+                        <div class="flex items-center gap-2 mb-4">
+                            <p class="text-2xl font-bold text-indigo-600">₹${product.price}</p>
+                            ${product.originalPrice ? `<p class="text-lg text-gray-500 line-through">₹${product.originalPrice}</p>` : ''}
+                        </div>
+                        <button onclick="event.stopPropagation(); addToCart(${product.id})" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 rounded-lg hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                featuredGrid.appendChild(productCard);
+            });
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            
+            // Add bounce animation to cart icon
+            const cartCount = document.getElementById('cart-count');
+            cartCount.classList.add('cart-badge');
+            setTimeout(() => cartCount.classList.remove('cart-badge'), 300);
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            updateCartPage();
+            updateCheckoutSummary();
+        }
+
+        function updateCartPage() {
+            const cartItemsList = document.getElementById('cart-items-list');
+            const cartPageTotal = document.getElementById('cart-page-total');
+            
+            if (!cartItemsList || !cartPageTotal) return;
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<div class="text-center py-12"><p class="text-gray-500 text-xl">Your cart is empty</p><p class="text-gray-400 mt-2">Add some products to get started!</p></div>';
+                cartPageTotal.textContent = '0.00';
+                return;
+            }
+
+            cartItemsList.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'flex items-center justify-between p-6 border border-gray-200 rounded-lg hover:shadow-md transition-shadow';
+                cartItem.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg" onerror="this.style.display='none'">
+                        <div>
+                            <h4 class="font-semibold text-lg">${item.name}</h4>
+                            <p class="text-gray-600">₹${item.price} each</p>
+                            <div class="flex items-center space-x-3 mt-2">
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-lg transition-colors">-</button>
+                                <span class="font-semibold">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded-lg transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xl font-bold text-indigo-600">₹${itemTotal.toFixed(2)}</p>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 mt-2 flex items-center">
+                            <svg class="h-5 w-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            Remove
+                        </button>
+                    </div>
+                `;
+                cartItemsList.appendChild(cartItem);
+            });
+
+            cartPageTotal.textContent = total.toFixed(2);
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartUI();
+            }
+        }
+
+        function updateCheckoutSummary() {
+            const checkoutCartItems = document.getElementById('checkout-cart-items');
+            const checkoutSubtotal = document.getElementById('checkout-subtotal');
+            const checkoutTax = document.getElementById('checkout-tax');
+            const checkoutFinalTotal = document.getElementById('checkout-final-total');
+            
+            if (!checkoutCartItems) return;
+
+            checkoutCartItems.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'flex justify-between items-center py-2';
+                cartItem.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded" onerror="this.style.display='none'">
+                        <div>
+                            <h4 class="font-medium text-sm">${item.name}</h4>
+                            <p class="text-xs text-gray-600">Qty: ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <span class="font-semibold">₹${itemTotal.toFixed(2)}</span>
+                `;
+                checkoutCartItems.appendChild(cartItem);
+            });
+
+            const shipping = 99;
+            const tax = subtotal * 0.18; // 18% GST
+            const total = subtotal + shipping + tax;
+
+            if (checkoutSubtotal) checkoutSubtotal.textContent = `₹${subtotal.toFixed(2)}`;
+            if (checkoutTax) checkoutTax.textContent = `₹${tax.toFixed(2)}`;
+            if (checkoutFinalTotal) checkoutFinalTotal.textContent = `₹${total.toFixed(2)}`;
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the correct nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.textContent.toLowerCase() === pageId.toLowerCase()) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Initialize page-specific content
+            if (pageId === 'products') {
+                currentPage = 1;
+                initializeProducts();
+            } else if (pageId === 'home') {
+                initializeFeaturedProducts();
+            } else if (pageId === 'cart') {
+                updateCartUI();
+            } else if (pageId === 'checkout') {
+                currentCheckoutStep = 1;
+                showCheckoutStep(1);
+                updateCheckoutSummary();
+            }
+        }
+
+        // Filter products by category
+        function filterProducts(category) {
+            currentCategory = category;
+            currentPage = 1;
+            displayProducts();
+            
+            // Update filter buttons
+            document.querySelectorAll('.category-filter').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Filter and show products page
+        function filterAndShowProducts(category) {
+            showPage('products');
+            setTimeout(() => {
+                filterProducts(category);
+                // Update the active filter button
+                document.querySelectorAll('.category-filter').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent === category) {
+                        btn.classList.add('active');
+                    }
+                });
+            }, 100);
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Checkout functions
+        function showCheckoutStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.checkout-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show current step
+            document.getElementById(`checkout-step-${step}`).classList.remove('hidden');
+            
+            // Update step indicators
+            document.querySelectorAll('.checkout-step').forEach((stepEl, index) => {
+                stepEl.classList.remove('active');
+                if (index + 1 <= step) {
+                    stepEl.classList.add('active');
+                }
+            });
+            
+            currentCheckoutStep = step;
+        }
+
+        function nextCheckoutStep() {
+            if (currentCheckoutStep < 3) {
+                showCheckoutStep(currentCheckoutStep + 1);
+            }
+        }
+
+        function prevCheckoutStep() {
+            if (currentCheckoutStep > 1) {
+                showCheckoutStep(currentCheckoutStep - 1);
+            }
+        }
+
+        function placeOrder() {
+            // Show success message
+            const orderSummary = document.getElementById('order-summary');
+            orderSummary.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold text-green-600 mb-2">Order Placed Successfully!</h3>
+                    <p class="text-gray-600 mb-4">Thank you for your purchase. You will receive a confirmation email shortly.</p>
+                    <p class="text-sm text-gray-500">Order #: PZ${Date.now()}</p>
+                </div>
+            `;
+            
+            // Clear cart
+            cart = [];
+            updateCartUI();
+            
+            // Redirect to home after 3 seconds
+            setTimeout(() => {
+                showPage('home');
+            }, 3000);
+        }
+
+        // Cart button functionality
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            showPage('cart');
+        });
+
+        // Smooth scrolling for CTA button
+        document.getElementById('cta-button').addEventListener('click', () => {
+            showPage('products');
+        });
+
+        // Contact form functionality
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('contact-success').classList.remove('hidden');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('contact-success').classList.add('hidden');
+            }, 5000);
+        });
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            // Update text content
+            document.getElementById('site-name').textContent = config.site_name || defaultConfig.site_name;
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
+
+            // Update colors
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+            document.body.style.backgroundColor = backgroundColor;
+            
+            // Update surface colors (cards, header, footer)
+            const surfaces = document.querySelectorAll('.bg-white, header, .product-card');
+            surfaces.forEach(el => el.style.backgroundColor = surfaceColor);
+
+            // Update text colors
+            const textElements = document.querySelectorAll('.text-gray-800, .text-gray-700, h1, h2, h3, h4');
+            textElements.forEach(el => el.style.color = textColor);
+
+            // Update primary action colors (main buttons)
+            const primaryButtons = document.querySelectorAll('.bg-indigo-600, #cta-button');
+            primaryButtons.forEach(el => {
+                el.style.backgroundColor = primaryActionColor;
+                el.addEventListener('mouseenter', () => el.style.backgroundColor = primaryActionColor + 'dd');
+                el.addEventListener('mouseleave', () => el.style.backgroundColor = primaryActionColor);
+            });
+
+            // Update secondary action colors (links, secondary buttons)
+            const secondaryElements = document.querySelectorAll('.text-gray-600, .text-gray-500');
+            secondaryElements.forEach(el => el.style.color = secondaryActionColor);
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            config.surface_color = value;
+                            window.elementSdk.setConfig({ surface_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                        set: (value) => {
+                            config.primary_action_color = value;
+                            window.elementSdk.setConfig({ primary_action_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                        set: (value) => {
+                            config.secondary_action_color = value;
+                            window.elementSdk.setConfig({ secondary_action_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_name", config.site_name || defaultConfig.site_name],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["cta_button", config.cta_button || defaultConfig.cta_button]
+            ]);
+        }
+
+        // Sample reviews data
+        const sampleReviews = {
+            1: [
+                { name: "Rajesh Kumar", rating: 5, date: "2024-12-15", review: "Excellent sound quality! The noise cancellation works perfectly during my daily commute. Battery life is impressive too.", verified: true },
+                { name: "Priya Sharma", rating: 4, date: "2024-12-10", review: "Great headphones for the price. Comfortable to wear for long hours. Only wish the bass was a bit stronger.", verified: true },
+                { name: "Amit Singh", rating: 5, date: "2024-12-08", review: "Sony never disappoints! Crystal clear audio and the build quality is top-notch. Highly recommended!", verified: false },
+                { name: "Sneha Patel", rating: 4, date: "2024-12-05", review: "Good value for money. The active noise cancellation is decent but not the best I've used. Overall satisfied.", verified: true }
+            ],
+            2: [
+                { name: "Vikram Mehta", rating: 5, date: "2024-12-14", review: "Best smartwatch I've ever owned! The health tracking features are incredibly accurate. Worth every penny.", verified: true },
+                { name: "Anita Gupta", rating: 5, date: "2024-12-12", review: "Love the always-on display and the battery life is excellent. The ECG feature gives me peace of mind.", verified: true },
+                { name: "Rohit Jain", rating: 4, date: "2024-12-09", review: "Great watch with lots of features. The only downside is it's a bit expensive, but the quality justifies it.", verified: false }
+            ]
+        };
+
+        // Show product detail page
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Generate multiple product images for different angles
+            const productImages = generateProductImages(product);
+
+            const detailContent = document.getElementById('product-detail-content');
+            detailContent.innerHTML = `
+                <!-- Product Images -->
+                <div class="space-y-4">
+                    <div class="aspect-square bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img id="main-product-image" src="${productImages[0]}" alt="${product.name}" class="w-full h-full object-cover cursor-zoom-in" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <div class="grid grid-cols-4 gap-2">
+                        ${productImages.map((img, index) => `
+                            <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden cursor-pointer border-2 ${index === 0 ? 'border-indigo-500' : 'border-transparent'} hover:border-indigo-300 transition-colors" onclick="changeMainImage('${img}', ${index})">
+                                <img src="${img}" alt="${product.name} - View ${index + 1}" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="text-center text-sm text-gray-500 mt-2">
+                        Click thumbnails to view different angles
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="text-sm text-gray-500 mb-2">${product.brand || ''}</div>
+                        <h1 class="text-3xl font-bold text-gray-800 mb-4">${product.name}</h1>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center">
+                                <span class="text-yellow-400 text-lg">★★★★★</span>
+                                <span class="ml-2 text-gray-600">${product.rating} (${product.reviews} reviews)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-4xl font-bold text-indigo-600">₹${product.price}</span>
+                            ${product.originalPrice ? `<span class="text-2xl text-gray-500 line-through">₹${product.originalPrice}</span>` : ''}
+                            ${product.originalPrice ? `<span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">${Math.round((1 - product.price/product.originalPrice) * 100)}% OFF</span>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Description</h3>
+                        <p class="text-gray-600 leading-relaxed">${product.description || 'No description available.'}</p>
+                    </div>
+
+                    <!-- Features -->
+                    ${product.features ? `
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Key Features</h3>
+                        <ul class="space-y-2">
+                            ${product.features.map(feature => `<li class="flex items-center text-gray-600"><span class="text-green-500 mr-2">✓</span>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ` : ''}
+
+                    <!-- Specifications -->
+                    ${product.specifications ? `
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">Specifications</h3>
+                        <div class="bg-gray-50 rounded-lg p-4 space-y-3">
+                            ${Object.entries(product.specifications).map(([key, value]) => `
+                                <div class="flex justify-between border-b border-gray-200 pb-2">
+                                    <span class="font-medium text-gray-700">${key}:</span>
+                                    <span class="text-gray-600">${value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- Add to Cart -->
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <label class="font-medium text-gray-700">Quantity:</label>
+                            <div class="flex items-center border border-gray-300 rounded-lg">
+                                <button onclick="updateDetailQuantity(-1)" class="px-3 py-2 hover:bg-gray-100">-</button>
+                                <span id="detail-quantity" class="px-4 py-2 border-x border-gray-300">1</span>
+                                <button onclick="updateDetailQuantity(1)" class="px-3 py-2 hover:bg-gray-100">+</button>
+                            </div>
+                        </div>
+                        <button onclick="addToCartFromDetail(${product.id})" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-lg text-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg">
+                            Add to Cart - ₹${product.price}
+                        </button>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="addToWishlist(${product.id})" class="border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                Add to Wishlist
+                            </button>
+                            <button onclick="buyNow(${product.id})" class="bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Info -->
+                    <div class="bg-blue-50 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center text-blue-800">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"></path>
+                                <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1V8a1 1 0 00-1-1h-3z"></path>
+                            </svg>
+                            Free delivery on orders above ₹499
+                        </div>
+                        <div class="flex items-center text-blue-800">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            7-day return policy
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Load reviews
+            loadProductReviews(productId);
+            
+            // Load related products
+            loadRelatedProducts(product.category, productId);
+
+            showPage('product-detail');
+        }
+
+        // Load product reviews
+        function loadProductReviews(productId) {
+            const reviewsContainer = document.getElementById('product-reviews');
+            const reviews = sampleReviews[productId] || [
+                { name: "Anonymous User", rating: 4, date: "2024-12-01", review: "Good product overall. Meets expectations.", verified: false }
+            ];
+
+            reviewsContainer.innerHTML = reviews.map(review => `
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-semibold text-gray-800">${review.name}</h4>
+                                ${review.verified ? '<span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Verified Purchase</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="flex text-yellow-400">
+                                    ${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}
+                                </div>
+                                <span class="text-sm text-gray-500">${review.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">${review.review}</p>
+                </div>
+            `).join('');
+        }
+
+        // Load related products
+        function loadRelatedProducts(category, currentProductId) {
+            const relatedContainer = document.getElementById('related-products');
+            const relatedProducts = products
+                .filter(p => p.category === category && p.id !== currentProductId)
+                .slice(0, 4);
+
+            relatedContainer.innerHTML = relatedProducts.map(product => `
+                <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer transform hover:scale-105 transition-all" onclick="showProductDetail(${product.id})">
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover" onerror="this.style.display='none';">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-gray-700 shadow-lg">
+                            ⭐ ${product.rating}
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-xs text-gray-500 mb-1">${product.brand || ''}</div>
+                        <h3 class="font-semibold text-sm mb-2 text-gray-800 line-clamp-2">${product.name}</h3>
+                        <p class="text-lg font-bold text-indigo-600">₹${product.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let detailQuantity = 1;
+
+        function updateDetailQuantity(change) {
+            detailQuantity = Math.max(1, detailQuantity + change);
+            document.getElementById('detail-quantity').textContent = detailQuantity;
+        }
+
+        function addToCartFromDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += detailQuantity;
+            } else {
+                cart.push({ ...product, quantity: detailQuantity });
+            }
+
+            updateCartUI();
+            detailQuantity = 1;
+            document.getElementById('detail-quantity').textContent = detailQuantity;
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Added to Cart!';
+            button.classList.add('bg-green-600');
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-600');
+            }, 2000);
+        }
+
+        function goBack() {
+            showPage('products');
+        }
+
+        // Generate multiple product images for different angles
+        function generateProductImages(product) {
+            const baseImages = {
+                'Electronics': [
+                    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=500&h=500&fit=crop'
+                ],
+                'Fashion': [
+                    'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=500&fit=crop'
+                ],
+                'Home': [
+                    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500&h=500&fit=crop'
+                ],
+                'Sports': [
+                    'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&h=500&fit=crop'
+                ],
+                'Beauty': [
+                    'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&h=500&fit=crop'
+                ],
+                'Books': [
+                    'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500&h=500&fit=crop',
+                    'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&h=500&fit=crop&sat=-100'
+                ]
+            };
+
+            return baseImages[product.category] || [product.image, product.image, product.image, product.image];
+        }
+
+        // Change main product image
+        function changeMainImage(imageSrc, index) {
+            document.getElementById('main-product-image').src = imageSrc;
+            
+            // Update thumbnail borders
+            document.querySelectorAll('.grid.grid-cols-4 > div').forEach((thumb, i) => {
+                if (i === index) {
+                    thumb.classList.remove('border-transparent');
+                    thumb.classList.add('border-indigo-500');
+                } else {
+                    thumb.classList.remove('border-indigo-500');
+                    thumb.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Buy Now functionality
+        function buyNow(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Clear cart and add only this product
+            cart = [{ ...product, quantity: detailQuantity }];
+            updateCartUI();
+            
+            // Go directly to checkout
+            showPage('checkout');
+            currentCheckoutStep = 1;
+            showCheckoutStep(1);
+            updateCheckoutSummary();
+            
+            // Show success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform';
+            successDiv.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    Proceeding to checkout!
+                </div>
+            `;
+            document.body.appendChild(successDiv);
+            
+            // Animate in
+            setTimeout(() => {
+                successDiv.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                successDiv.classList.add('translate-x-full');
+                setTimeout(() => successDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // Add to Wishlist functionality
+        function addToWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Show success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'fixed top-4 right-4 bg-pink-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform';
+            successDiv.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                    </svg>
+                    Added to wishlist!
+                </div>
+            `;
+            document.body.appendChild(successDiv);
+            
+            // Animate in
+            setTimeout(() => {
+                successDiv.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                successDiv.classList.add('translate-x-full');
+                setTimeout(() => successDiv.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeFeaturedProducts();
+            
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9985e367660a4013',t:'MTc2MjExMDE2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
